@@ -83,7 +83,7 @@ class Hub(private val app: App) {
         event(engine, name, json)
     }
 
-    fun setEngine(wv: WebView?) {
+    fun attachEngine(wv: WebView?) {
         engine = wv
         engineReady = false
         for ((k, w) in waiting) { reply(w.first, w.second, false, JSONObject().put("message", "The engine restarted. Try again.").toString()); waiting.remove(k) }
