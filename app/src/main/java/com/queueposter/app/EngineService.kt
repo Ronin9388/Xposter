@@ -60,7 +60,7 @@ class EngineService : Service() {
         wv.onResume()
         wv.resumeTimers()
         view = wv
-        app.hub.setEngine(wv)
+        app.hub.attachEngine(wv)
         wv.loadUrl("${U.ORIGIN}/shell/engine.html")
     }
 
@@ -95,7 +95,7 @@ class EngineService : Service() {
     override fun onDestroy() {
         main.removeCallbacks(ticker)
         wake(false)
-        app.hub.setEngine(null)
+        app.hub.attachEngine(null)
         app.tabs.destroyAll()
         view?.destroy()
         view = null
