@@ -31,7 +31,7 @@ jobs:
 
       - name: Build
         run: >
-          ./gradlew ${{ steps.sign.outputs.task }} --no-daemon
+          bash ./gradlew ${{ steps.sign.outputs.task }} --no-daemon
           -PQP_UPDATE_URL="${{ vars.QP_UPDATE_URL }}"
           -PQP_UPDATE_PUBKEY="${{ vars.QP_UPDATE_PUBKEY }}"
 
