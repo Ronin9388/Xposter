@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "web": {
+    "version": "1.35.0",
+    "url": "web-1.35.0.zip",
+    "sha256": "<sha256 of the zip, filled in by make-release.mjs>",
+    "minShell": 1,
+    "notes": "test"
+  },
+  "apk": {
+    "versionCode": 2,
+    "versionName": "1.36.0",
+    "url": "queue-poster-1.36.0.apk",
+    "sha256": "<filled in by make-release.mjs when you pass --apk>",
+    "notes": "Only present when you publish a new app."
+  }
+}

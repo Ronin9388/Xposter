@@ -1,0 +1,26 @@
+/* Android-only touches on top of the unchanged dashboard. Everything here uses the dashboard's own colour variables. */
+
+/* options that only make sense with desktop Chrome (open tabs, hidden windows, the Python keeper) */
+.tile:has([data-c="post.hiddenTab"]), .tile:has([data-c="post.stall"]),
+label.ck:has([data-c="post.useOpenTab"]), label.ck:has([data-c="post.foreground"]), label.ck:has([data-c="keeper.on"]),
+#keeperBox, #g-browser > span.hint:has(code), #promptToFile, #promptFromFile { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+button, nav button, input, select, textarea { touch-action: manipulation; }
+
+#nqpAppBtn { position: relative; margin-left: 4px; background: transparent; color: var(--tx, #e7e9ea); border: 1px solid var(--line, #38444d);
+  border-radius: 999px; padding: 4px 10px; font: 600 13px var(--font, system-ui); cursor: pointer; }
+#nqpAppBtn .dot { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--acc, #e11d2e); display: none; }
+#nqpAppBtn.upd .dot { display: block; }
+
+#nqpAppDlg { position: fixed; inset: 0; z-index: 2147483000; display: none; background: rgba(0,0,0,.55); }
+#nqpAppDlg.open { display: block; }
+#nqpAppDlg .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92%; overflow: auto; background: var(--bg, #15202b); color: var(--tx, #e7e9ea);
+  border-top: 1px solid var(--line, #38444d); border-radius: 16px 16px 0 0; padding: 14px 14px calc(18px + env(safe-area-inset-bottom)); font: 14px/1.45 var(--font, system-ui); }
+#nqpAppDlg h2 { margin: 14px 0 6px; font-size: 15px; }
+#nqpAppDlg .top { display: flex; align-items: center; gap: 8px; } #nqpAppDlg .top b { font-size: 17px; flex: 1; }
+#nqpAppDlg .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+#nqpAppDlg small, #nqpAppDlg .sub { color: var(--sub, #8b98a5); }
+#nqpAppDlg pre { white-space: pre-wrap; background: var(--card, #192734); border: 1px solid var(--line, #38444d); border-radius: 10px; padding: 8px 10px; margin: 6px 0; font: 12px/1.4 ui-monospace, monospace; }
+#nqpAppDlg textarea { width: 100%; min-height: 110px; box-sizing: border-box; }
+#nqpToast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483001; background: #111; color: #fff; padding: 9px 14px; border-radius: 999px; font: 13px system-ui; display: none; max-width: 90%; }

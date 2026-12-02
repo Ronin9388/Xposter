@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Queue Poster engine</title>
+<!--
+  The "background service worker" of the extension, run as a normal page inside a WebView owned by the foreground
+  service. Scripts load in the same order the manifest / importScripts used, so background.js is the original file.
+-->
+<script src="/shell/android-shim.js"></script>
+<script src="/www/presets.js"></script>
+<script src="/www/lib.js"></script>
+<script src="/www/skins.js"></script>
+<script src="/www/background.js"></script>
+<script>window.__nqp && window.__nqp.engineReady();</script>
